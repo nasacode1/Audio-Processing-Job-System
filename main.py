@@ -8,6 +8,10 @@ app = FastAPI()
 AUDIO_DIR = "audio_files"
 os.makedirs(AUDIO_DIR, exist_ok=True)
 
+@app.get("/")
+def home():
+    return {"message": "Audio job system running"}
+ 
 @app.on_event("startup")
 def startup_event():
     start_worker()
